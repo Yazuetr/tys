@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>My Iris | Digital Novel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <style>
+        /* Essential Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            /* Background from the last version as requested */
+            background: #1a1a1a url('https://www.transparenttextures.com/patterns/dark-wood.png') repeat;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            width: 100vw;
+            overflow: hidden;
+            -webkit-user-select: none; 
+            user-select: none;
+        }
+
+        /* Centered Book Container - Optimized for 1-Page View */
+        .book-container { 
+            width: 90vw; 
+            height: 85vh; 
+            max-width: 480px; 
+            max-height: 750px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 20px 60px rgba(0,0,0,0.9)); 
+        }
+
+        /* Page Styling - Matching Example Height/Width ratio */
+        .page { 
+            background-color: #fdfaf1; 
+            padding: 40px 30px; 
+            border: 1px solid #e0ddd5; 
+            display: flex; 
+            flex-direction: column; 
+            width: 100%;
+            height: 100%;
+            position: relative;
+            -webkit-touch-callout: none;
+        }
+
+        .page-content { 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            font-family: 'Architects Daughter', cursive; 
+        }
+
+        .center { justify-content: center; align-items: center; text-align: center; }
+
+        /* Story Text Styling - Exact Arrangement */
+        .chapter-header { 
+            font-size: 1.3rem; 
+            color: #2c3e50; 
+            text-align: center; 
+            border-bottom: 2px solid #dcd0b9; 
+            padding-bottom: 10px; 
+            margin-bottom: 25px; 
+            font-weight: bold; 
+            text-transform: lowercase;
+        }
+
+        .text-block p { 
+            line-height: 1.7; 
+            font-size: 1.2rem; 
+            color: #333; 
+            text-align: justify; 
+        }
+
+        .page-footer { 
+            margin-top: auto; 
+            text-align: center; 
+            font-size: 1rem; 
+            color: #bbb; 
+            padding-top: 15px; 
+            border-top: 1px solid #eee;
+        }
+
+        /* Table of Contents */
+        .toc-title { text-align: center; font-size: 1.8rem; margin-bottom: 20px; text-decoration: underline; }
+        .chapter-list { list-style: none; overflow-y: auto; flex-grow: 1; padding-right: 5px; }
+        .chapter-list li { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 0.9rem; }
+        .dots { flex-grow: 1; border-bottom: 2px dotted #dcd0b9; margin: 0 10px; position: relative; top: -4px; }
+
+        /* Hidden measurement tool for Auto-Split */
+        .measure-div { 
+            visibility: hidden; position: absolute; width: 420px; 
+            font-family: 'Architects Daughter', cursive; font-size: 1.2rem; line-height: 1.7; 
+        }
+
+        /* Interactive Cover */
+        #cover-btn { cursor: pointer; }
+        #cover-btn h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        #cover-btn p { font-size: 1.1rem; color: #777; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <audio id="bgMusic" loop><source src="sadmusic.mp3" type="audio/mpeg"></audio>
+    <audio id="flipSound"><source src="https://www.soundjay.com/misc/sounds/page-flip-01a.mp3" type="audio/mpeg"></audio>
+
+    <div class="book-container">
+        <div id="book">
+            <div class="page" data-density="hard">
+                <div class="page-content center" id="cover-btn">
+                    <h1>MY IRIS</h1>
+                    <p>Tap to Open</p>
+                    <p style="font-size: 0.7rem; margin-top: 25px; opacity: 0.5;">(Unlocks Music & Swipe)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const storyData = [
+            {"chapter": 1, "title": "the blue notification", "content": "the world doesn’t tell you when you’re about to meet the person who will eventually own all your prayers. there was no lightning bolt, no sudden change in the wind, and no dramatic music playing in the background. it was just another ordinary day for me, one of those moments where time feels like it's standing still while i’m staring at a screen. i was just scrolling, mindlessly passing through posts and updates, until a red dot appeared. it was your name. a friend request. i’ve always been the type of person who keeps my digital circle tight. i’m not the kind of guy who just hits 'accept' for the sake of having a high friend count. to me, social media is a bit of a sanctuary, and i’m a gatekeeper. but when i saw your face, curiosity—that dangerous, persistent thing—took over. i clicked your profile. i wanted to see who was knocking on my door. but here’s the thing, and i’m being honest now: i made a mistake. i looked at your photos, and for some reason, i thought you were still in elementary school. i remember leaning back and thinking to myself, 'wait, she’s way too young.' i felt this weird hesitation, like i was about to step into a conversation that didn't belong to me. so, i let it sit. i ignored you, leaving your name hanging there in the void of the internet. i didn’t realize that my first impression was a complete failure. i didn't know that the girl i was looking at was actually a grade 9 student who was about to become the reason i’d stay awake at night, talking to God about a future i hadn't even imagined yet."},
+            {"chapter": 2, "title": "the vanishing act", "content": "regret is a slow-burning feeling. it doesn't hit you all at once; it creeps up on you when you realize you’ve let a moment slip through your fingers. not long after i ignored you, someone happened to mention your name. they told me you were actually in grade 9, and suddenly, that 'elementary school' assumption of mine felt incredibly stupid. i felt this sudden, urgent need to fix my mistake. i wanted to go back and open that door i had just closed on you. i opened my notifications, my thumb hovering over where your name used to be, but the space was empty. you were gone. you had canceled the request. it’s such a small thing in the grand scheme of life—a canceled request on an app—but for some reason, it felt like a heavy punch to the chest. it felt like i had missed a train that only stops once. i felt this rush of adrenaline as i searched for your name, my heart doing that nervous skip-beat as i typed the letters into the search bar. there you were. but the roles had reversed. i was the one on the outside now, looking in. i was the one who had to be brave enough to make the move. i hit the 'add friend' button, and the weight of the wait began. i was left in the silence, wondering if you’d even notice me, or if i had messed up my only chance with you before our story had even truly started. it was the first time i realized that in this relationship, timing was everything, and i was already playing catch-up."},
+            {"chapter": 3, "title": "the digital bridge", "content": "waiting for you to accept my request felt like staring at a clock that isn't moving. you didn't accept it right away. you didn't even acknowledge it at first. i started to wonder if i had messed up for good, if my initial hesitation had left a bad taste in the air. i found myself checking your profile more than i’d like to admit, looking for any sign of a connection, any hint that she might be looking back at me. then, i saw it. a shared post on my feed. you were looking for 'streaks.' to most people, a streak is just a number on a screen, a fire emoji that counts how many days you’ve sent a snap or a message. but to me, in that moment, it was a lifeline. it was the 'in' i had been looking for, a reason to talk to you that didn't feel forced or weird. i didn't go back to facebook; instead, i jumped over to tiktok. my hands were slightly shaking as i opened our chat. i wanted to sound cool, like i didn't care that much, but inside, my heart was racing. i typed one single word: 'streak?' it was a simple question, but it carried everything i was feeling. when you replied with a 'cge,' the door didn't just open—it vanished entirely. that one word was the spark that lit the fuse for everything that was about to happen between us."},
+            {"chapter": 4, "title": "the investigator", "content": "once we had that 'streak' going, i realized that a simple fire emoji every twenty-four hours wasn't going to be enough for me. i didn't want to just be another random user on your chat list; i wanted to be a presence in your life. but how do you bridge the gap between being strangers and being something real when you’re terrified of saying the wrong thing? my solution was to become an investigator of your soul. i started asking you questions. at first, they were small, safe things—the kind of questions that build the foundation of a person. i asked you about your favorite song, whether you preferred dogs or cats, what kind of food made you happy. i remember staring at the 'typing...' bubble on my screen, my heart thumping against my ribs every single time. i was so worried about being 'annoying' or 'too much,' but the hunger to know you outweighed the fear of being a nuisance. every time you answered, i would memorize it like it was the most important information in the world. i was collecting pieces of a puzzle, trying to see the full picture of the girl who had accidentally walked into my digital life and turned everything upside down."},
+            {"chapter": 5, "title": "the happy crush", "content": "there’s a specific kind of lightheadedness that comes with a 'happy crush,' and you were the source of all of it. it wasn't the dramatic, painful kind of love you see in movies yet; it was just this pure, glowing feeling that made me smile at my phone in the middle of a crowded room. by this point, i knew i liked you. i liked the way you answered my 'annoying' questions, and i liked the way your personality started to bleed through the screen. i would find myself checking my notifications every few minutes, hoping your name would be there. it wasn't about 'kilig' yet—it was about connection. i wanted to be the person you felt comfortable talking to. i started sharing things about my life with you too, testing the waters to see if you were as interested in me as i was in you. and to my surprise, you were. you started asking back. you started showing interest in my world, my thoughts, and my day. the wall between us, which used to be made of 'ignore' buttons and canceled requests, was slowly being replaced by a bridge of late-night chats."},
+            {"chapter": 6, "title": "the boundary of 'just friends'", "content": "as we became closer, a new fear settled in: the boundary. we were sharing details, laughing at the same things, and it felt like we were building something real. but then came the conversation that every guy with a crush dreads. you made it clear—or at least, i understood it that way—that i didn't really have a 'chance' in the romantic sense. you wanted us to be friends. just friends. i remember that moment vividly. it felt like reaching for something and having it pulled back just an inch out of my reach. most people would have stopped there. they would have said 'okay' and moved on to someone else. but i couldn't do that to you. i looked at who you were, and i realized that even if 'just friends' was all i could ever be, i still wanted to be in your orbit. i accepted it, or at least i told myself i did so i wouldn't lose you. but deep down, the fire didn't go out; it just changed into a quiet, steady determination to show you that i was worth the risk."},
+            {"chapter": 7, "title": "the blueprint of effort", "content": "accepting the 'friend' label was one of the hardest things i had to do, but it was also the moment i decided to be different. i didn't want to be like the other guys who would just give up or get bitter when things didn't go their way. i wanted to show you something you had never seen before. i started planning my efforts like an architect building a monument, making sure every brick was placed with you in mind. i knew that if i wanted to win a place in your heart, i had to be unique. i didn't want to do the typical things that any guy could do. i wanted my care for you to feel like a signature—something so personal that only i could provide it. i started paying attention to the things you didn't even say out loud. i looked for the gaps in your day where you felt lonely or stressed, and i tried to fill them with my time. i wasn't just 'talking' to you anymore; i was investing everything i had into you. i wanted you to feel loved in a way that felt brand new, like a language you were learning for the very first time, spoken only by me."},
+            {"chapter": 8, "title": "signals in the static", "content": "this was the era of the 'repost.' since i couldn't always say exactly how i felt without crossing that boundary of our friendship, i let the internet speak for me. my tiktok reposts became a secret map of my heart, and i was always hoping you’d know how to read it. every video i shared, every song i put on my 'myday,' was a signal flare sent out specifically for you to see. i’d spend minutes—sometimes hours—scrolling for that one specific clip that captured the exact way i felt about you. i wanted you to see them and wonder, 'is this about me?' i wanted to haunt your feed with reminders of my presence, a digital ghost that refused to leave your side. i was putting in the hard work behind the scenes, hoping that eventually, you’d look at the patterns i was leaving behind and realize that no one else was looking at you the way i was."},
+            {"chapter": 9, "title": "the silent petitioner", "content": "while i was busy being your 'best friend' on screen, i was doing something much deeper when the screen went black and the room went quiet. i started praying for you. it wasn't just a 'please make her like me' kind of prayer—it evolved into something much more selfless than that. i found myself talking to God about your stress, your mental health, and your happiness every single night. i would close my eyes and ask the universe to protect your heart, even if that heart didn't belong to me yet. i prayed that you’d have a great day, that your mind would be at peace, and that you’d feel valued by every person you met. i realized then that my love for you was real because i cared more about your well-being than my own 'chance' with you. i was a silent guardian, watching over you from the distance of a 'friendship,' hoping that one day, my prayers and my efforts would finally align. i didn't need you to know i was doing it; i just needed you to be okay."},
+            {"chapter": 10, "title": "the fear of being a nuisance", "content": "there is a very thin line between being persistent and being annoying, and every time i typed a message to you, i felt like i was tightrope walking across that line without a safety net. i was constantly overthinking. i would look at the questions i sent you—the ones about your favorite colors, your childhood pets, your go-to comfort food—and i’d wonder if you were rolling your eyes on the other side of the screen. i was so terrified of the possibility that you might find me 'too much.' but the truth was, i couldn't help it. my curiosity wasn't just small talk; it was my way of trying to build a world where you felt truly seen. i wanted to be the one person who remembered the small details everyone else ignored. every time i hit 'send,' i’d hold my breath until i saw your reply. if your response was short, i’d panic, thinking i’d finally reached your limit. if you laughed or asked something back, i’d feel this massive wave of relief wash over me. i was just a kid with a huge crush, trying to learn the rhythm of your life without stepping on your toes."},
+            {"chapter": 11, "title": "signature efforts", "content": "i’ve always believed that if you love someone, you should do things for them that they haven’t seen or felt before. that became my mission. i didn't want to be just another person in your life; i wanted my kindness to be a 'signature'—something so distinct and so personal that if anyone else tried to do it, it would just feel like a cheap copy. i started putting in the kind of time that others were too lazy to give. if you were having a bad day, i wasn't just there to send a generic 'cheer up' text; i was there to help you carry the weight of whatever was bothering you. i wanted to be the first person to show you a level of consistency that felt foreign to you. i knew that hard work wasn't just for school or goals—it was for people. i wanted to be the first one to set a standard so high that you’d eventually realize i was the only one willing to climb that far just to see you smile."},
+            {"chapter": 12, "title": "the rhythm of us", "content": "as the weeks went by, we started to develop our own rhythm. it was in the way we talked, the way we joked, and the way the silence between messages didn't feel as heavy as it used to. i was learning the map of your personality—the things that made you laugh, the things that made you go quiet, and the things you were passionate about. i was becoming a student of 'you,' and every day felt like a new lesson. i remember how you started to seem more interested in my life too. it wasn't just me asking questions anymore; it was a two-way street. you wanted to know me, to understand what made me tick, and that was the greatest gift you could have given me at the time. we were becoming close—maybe 'best friend' close—and for a while, i tried to convince myself that this was enough. but the more i knew you, the more i realized that 'just friends' was a lie i was telling myself."},
+            {"chapter": 13, "title": "the night before june", "content": "the air always feels different right before a storm or a miracle. as may turned into june, my feelings for you had reached a point where they couldn't be contained in just 'reposts' or subtle hints anymore. i was overflowing with everything i wanted to tell you. i spent so many nights staring at the ceiling, wondering if you felt even a fraction of what i felt. i was still praying for you every single night. i was praying for your health, for your mental peace, and that you'd had a great day. but my prayers started to shift. i started asking for a chance. i was telling God that i would treat you better than anyone else ever could, that i would be the one to stay when everyone else left. i wasn't asking for a shortcut; i was asking for the opportunity to prove my love. i didn't know it yet, but the universe was already moving the pieces into place."},
+            {"chapter": 14, "title": "june 15: the leap", "content": "there are days that exist only in your calendar, and then there are days that exist in your soul. june 15 was one of those for me. i remember the feeling of my heart hammering against my chest, a rhythm so loud i thought the people around me could hear it. i was tired of the silence and the 'just friends' boundary that felt like a cage. i found a specific video on tiktok—a video that carried the weight of every promise i wanted to make to you. it said, 'if you give me a chance, i promise i will treat you right.' it was simple, but it was everything. my thumb hovered over the send button for what felt like an eternity. i knew that once i sent this, there was no going back. i took a deep breath, whispered a quick prayer to God, and hit send. i put my phone down, unable to watch the fallout of my own bravery. i was terrified, but for the first time, i was also completely honest with you."},
+            {"chapter": 15, "title": "the 'weh' and the miracle", "content": "when my phone finally buzzed, i almost didn't want to look. i was prepared for a 'sorry' or for you to change the subject. but instead, you replied with one word: 'weh?' it wasn't a no. it was a question, a spark of disbelief that felt like a crack in the wall i’d been trying to climb for months. i didn't hesitate this time. i typed back a firm, lowercase 'yes.' then came the moment that made the world stop spinning. you replied with 'cge.' those three letters were the most beautiful things i had ever seen. i remember sitting there, completely stunned, rereading the screen over and over again just to make sure i wasn't dreaming. the miracle had actually happened. the girl i had been praying for, the girl i had been waiting for, had finally opened the door. i felt this massive wave of relief wash over me, replaced by a level of happiness i didn't know i could contain. the universe had finally listened, and you had finally seen me."},
+            {"chapter": 16, "title": "a conversation of gratitude", "content": "as soon as we stopped talking that night, i didn't go to sleep. i couldn't. i went straight to God. if you only knew how many nights i spent begging for just a sliver of hope, you’d understand why i spent that night crying tears of joy. i thank Him nonstop for answering my prayers. i didn't just thank Him for giving me a chance; i thanked Him for choosing you to be the person i get to love. i realized then that all those months of being 'just a friend' weren't a waste of time. they were a test of my patience and the depth of my intentions. i promised God that night that i wouldn't take this for granted. i promised that i would hold your heart with the same care i used when i was praying for it. i thanked you in my heart, too—for being brave enough to trust me and for giving a guy like me a chance to show you what real effort looks like. june 15 wasn't just a date; it was the day my life truly began."},
+            {"chapter": 17, "title": "the weight of 'not yet'", "content": "even though june 15 felt like a victory, it was also the start of a very long lesson in patience. you told me you weren't ready yet. for some people, that would have been a reason to walk away, but for me, it was just another reason to stay. i understood that your heart had a history i hadn't been part of, and i knew that trust wasn't something i could just demand—it was something i had to earn every single day. i told you i would wait. and i meant it. i didn't want to pressure you or make you feel like you owed me anything just because i had feelings for you. i wanted to be your safety net, the person you could lean on while you were figure things out. it was hard sometimes, sitting in that space between being 'just friends' and being 'something more,' but i found peace in the waiting. i realized that if the prize was a life with you, then the time spent waiting was just a small price to pay. i was okay with being the one who waited, as long as i was waiting for you."},
+            {"chapter": 18, "title": "life 360: the invisible thread", "content": "then came the day we joined life 360. it sounds like such a small, technical thing—just an app on a phone—but to me, it felt like we were weaving our lives together. seeing that little circle on the map that represented where you were made me feel tethered to you in a way i couldn't explain. it wasn't about monitoring you or being possessive; it was about the comfort of knowing you were safe. i’d check the app not because i was curious about your location, but because seeing your name on that map made the world feel smaller and more manageable. it was like an invisible thread connecting my house to yours. every time i saw you arrive home safely or get to school, i’d whisper a quick 'thank you' to God. it was a new level of intimacy that didn't require words. we were becoming part of each other’s daily routines, and that little app became a symbol of the 'us' that was slowly, quietly beginning to form."},
+            {"chapter": 19, "title": "the best friend benefit", "content": "the best part about the way we started was that we were best friends first. because we had spent so much time in the 'friend zone,' we knew how to talk to each other without the masks people usually wear when they’re trying to impress someone. we knew each other’s moods, each other’s jokes, and each other’s triggers. i loved that i could make you laugh until you couldn't breathe, but i also loved that i could sit with you in the silence when things were heavy. we had this 'best friend benefit' where everything felt easy. there was no 'game' being played. i didn't have to wonder what you were thinking because we had already built a foundation of honesty."},
+            {"chapter": 20, "title": "the first 'i love you'", "content": "there are words that change the chemistry of a conversation, and for us, it was those three words appearing on the screen. saying 'i love you' for the first time felt like holding a secret under my tongue and finally letting it breathe through the keyboard. i remember the way my hands felt unsteady as i hit send, and the way the world went quiet waiting for your reply. when you finally typed it back, it didn't feel like a movie—it felt better. it felt like a connection that defied distance. it was the confirmation of every prayer i had sent up to God since that first notification. those words became our anchor. i realized then that loving you was the easiest thing i had ever done, and knowing you loved me back through the screen was the greatest honor i had ever received. we weren't just two people talking anymore; we were two souls belonging to each other."},
+            {"chapter": 21, "title": "the shift without a name", "content": "after that june 15 miracle, the air between us changed. we didn’t have a label—we didn’t call ourselves \"boyfriend and girlfriend\"—but anyone looking at us would have known. the way we talked became different; it wasn't just playful banter anymore. a deep, romantic side of us started to emerge, and the care we showed each other was heavier than any \"just friends\" connection could ever be. it was a strange, beautiful territory where we belonged to each other in every way that mattered, even if we hadn't officially announced it to the world. i remember thinking that maybe we didn't need a label because the way i felt was so loud it didn't need a title to be real."},
+            {"chapter": 22, "title": "best friends with benefits", "content": "we became best friends in the truest sense, but with that \"benefits\" twist that only we understood. it wasn't about anything physical; the \"benefit\" was the absolute access we had to each other’s hearts. we were each other's first thought in the morning and the last voice we heard at night. our clingy sides finally came out to play, and i loved every second of it. i wanted to know where you were, what you were thinking, and if you were okay. we were tethered together by a digital thread that felt stronger than steel, living in this world where we were everything to each other without ever needing a formal contract."},
+            {"chapter": 23, "title": "the fresh details", "content": "even now, after everything that’s happened, those days are still so fresh in my mind. i can still see the way your name looked on my screen when we’d spend hours just talking about nothing and everything. i remember the specific timing of when we’d download things together, like life 360, just so i could feel close to you. even without a label, i was all in. i remember the \"kilig\" of every \"i love you\" and the way my heart would skip when you’d show that caring side of yours. every detail is burned into my memory because, to me, those were the days when life actually made sense."},
+            {"chapter": 24, "title": "the first shadows", "content": "but no story is perfect, and eventually, the sunshine started to fade. the fights didn't start like an explosion; they started like a slow leak. at first, it was just small things—a little bit of jealousy here, a little \"tampuhan\" there over something i probably should have handled better. in an online world, silence is the loudest thing there is, and when we fought, the silence between us felt like a canyon. i remember the first time i realized that our setup, as beautiful as it was, also made us vulnerable. because we couldn't just reach out and hold each other to make the fight stop, the words we typed carried all the weight."},
+            {"chapter": 25, "title": "the growing storm", "content": "those small fights didn't stay small for long. they started growing, feeding on our insecurities and the fact that we were so far apart. the jealousy became a constant guest in our conversations. i’d find myself overthinking every interaction, and i know i probably made you feel suffocated at times. we were fighting for a connection that we were both terrified of losing, but the harder we fought to keep it, the more we seemed to be tearing it apart. the arguments became more frequent, and the \"happy\" parts of our day started getting replaced by the stress of trying to fix what was broken."},
+            {"chapter": 26, "title": "the empty promise", "content": "during one of our biggest fights, when the air felt thick with the fear of losing each other, we made a promise. we looked at the mess we were making and promised that no matter how tired we got, we wouldn't leave. i meant that promise with every fiber of my being. i thought that as long as we both agreed to stay, the universe couldn't pull us apart. i didn't realize then that a promise is only as strong as the person making it, and that sometimes, a heart can get too tired to keep its word, no matter how much it wants to."},
+            {"chapter": 27, "title": "the exhaustion of the soul", "content": "i could feel you slipping away in a slow, agonizing drift. the energy was draining out of your replies, and the 'typing...' bubble would stay still for longer and longer. the clingy, happy girl i had fallen for was being replaced by someone who was just trying to survive the day. i tried to hold on tighter, thinking that more effort could fix the exhaustion you were feeling, but i didn't realize that my grip was part of the reason you were feeling so weighed down. we were both drowning in the expectations of a love that had become heavy."},
+            {"chapter": 28, "title": "choosing mental health", "content": "the day finally came when the weight became too much for you to carry. you made the hardest decision of all—you chose your mental health over our love. i remember sitting in the ruins of the plans we had made, feeling a pain that was physical. i couldn't even be mad at you; i saw how tired you were, and i knew that for you to be okay, we couldn't be 'us' anymore. you decided that the only way to find your peace was to walk away from the storm we had created together."},
+            {"chapter": 29, "title": "the weight of the blame", "content": "i don't blame you for leaving, but i spend every single day blaming myself. when the room is quiet, i replay every fight and every moment of jealousy. i see my mistakes so clearly now—the way i let my insecurities drive the car instead of my love. i was the one who was supposed to be your peace, but i ended up being the reason you were so exhausted. the person i wanted to protect the most was the one i ended up hurting the most, and that guilt follows me like a shadow i can't outrun."},
+            {"chapter": 30, "title": "the desperate begging", "content": "when you left, i lost my dignity along with my heart. i begged. i’m not ashamed to say that i pleaded for a second chance, for a way to prove that i could be the man i promised to be. i talked to you, and when you wouldn't listen, i talked to God. i asked for one more miracle, one more june 15. i spent my nights telling the universe that i had learned my lesson, that i knew where i went wrong, and that i just needed one more opening to show you the version of me that isn't toxic or fearful."},
+            {"chapter": 31, "title": "the silence of the room", "content": "when the messages finally stopped for good, the silence was deafening. i still catch myself staring at my phone, waiting for a vibration that never comes. my phone is no longer a window to your world; it’s a graveyard of what we used to be. every time the screen stays black, it’s a reminder that you are out there living your life, breathing and laughing and growing, but i am no longer the person you share it with. the silence is the hardest part of the breakup because it’s the only thing you left behind."},
+            {"chapter": 32, "title": "talking to the ceiling", "content": "i started negotiating with God again, just like i did at the beginning. i asked Him why june 15 had to happen if it was only going to end in this much pain. i told Him i understood my mistakes and begged for a second chance to be the person you deserved. i promised that if i had one more opening, i would protect it with everything i had. i’m still waiting for an answer, staring at the ceiling and hoping that somewhere, the universe is still listening to the guy who messed up his miracle."},
+            {"chapter": 33, "title": "the lesson of the mirror", "content": "i took a hard look at myself and didn't like what i saw. love isn't just about effort; it's about being a safe place for someone to land. my insecurities were walls that trapped you instead of a home that protected you. i learned that if i ever want you back, i can't just be the 'old me' with a list of excuses—i have to actually change the parts of me that made you so tired. the mirror doesn't lie, and it told me i had a lot of growing up to do."},
+            {"chapter": 34, "title": "you can't change what you are", "content": "people say that you can't change who you are, but they don't know how much i love you. if you truly love someone, you evolve for them. you break down the parts of yourself that hurt them and build something better in the ruins. i decided to prove everyone wrong. i will change because you are worth every bit of the struggle it takes to be a better man. i’m not doing it just to win you back; i’m doing it so i never have to see that look of exhaustion in your eyes again."},
+            {"chapter": 35, "title": "the value of 'be'", "content": "you are still the most valuable person in my world. i still call you 'be' in my head out of habit, and every time i do, it reminds me why i’m doing all of this. you aren't just a crush or a past relationship; you’re the person who gave me a chance when i was just a stranger on a screen. that value doesn't go away just because we aren't talking. i hold onto that value like a treasure, protecting it even in the middle of this long, cold silence."},
+            {"chapter": 36, "title": "the long wait begins", "content": "i promised myself i would wait—a quiet, steady commitment. i’m not looking for anyone else because 'someone new' isn't you. i told you i didn't want anyone else, and i meant it 100%. i’m anchored by the hope that one day, the time will be right again. waiting isn't a burden to me; it's my own signature effort, a way of showing you that my love wasn't just a seasonal thing. it’s the kind of love that stays even when the other person is gone."},
+            {"chapter": 37, "title": "the genuine 100%", "content": "being serious about someone is a daily decision. i am 100% genuinely serious about you and the plans we used to talk about. i still hold those dreams in my heart like they are still going to happen. i’m keeping the future safe just in case you ever decide to revisit it. my loyalty doesn't have an expiration date, and my heart doesn't have a backup plan. it’s you, or it’s the silence."},
+            {"chapter": 38, "title": "the ghost of the old us", "content": "sometimes i think about what the 'old us'—the ones from june—would think of us now. they’d be so mad that we became strangers. they wouldn't understand the silence or the distance. but i think this had to happen for a reason. maybe the old us had the spark, but the 'new us' will have the strength. i’m trying to trust that this version of the story, as painful as it is, is necessary for us to find a foundation that doesn't crumble under the weight of a fight."},
+            {"chapter": 39, "title": "a lesson from the universe", "content": "maybe God is teaching us to focus on ourselves first. it’s a hard pill to swallow, but maybe the best way to love you right now is to let you be alone. i’m trying to trust that this time apart is the forge making us ready for whatever comes next. if i have to be alone for a while to become the man you deserve, then i’ll accept the loneliness as part of the price. i'm learning that sometimes, love means giving the other person the space to breathe, even if it leaves you breathless."},
+            {"chapter": 40, "title": "the path yet to cross", "content": "i feel it in my soul that our story isn't finished. i imagine the moment the silence breaks and we see who we’ve become. until then, i’m staying right here. i’m not moving or giving up. i’m just a guy who realized you were worth waiting for in the real world, and i’ll be here when the stars align again. i’m not chasing you; i’m just waiting at the finish line of your healing, ready to start over when you are."},
+            {"chapter": 41, "title": "the weight of my mistakes", "content": "i don’t hide from the truth anymore; the jealousy and the fights were my fault. i should have been your peace, but i was the storm. i don't blame you for being tired of the person i was. the realization that i made you tired is my fuel to become someone who would never make those mistakes again. i’m taking every piece of that guilt and turning it into a promise to be better."},
+            {"chapter": 42, "title": "the power of change", "content": "to me, if you really love the person, you will change for them. it’s about growing out of the toxic parts. i’m doing the work every day so that if God ever brings you back, you’ll find a man who knows how to treasure you. i mean it from the bottom of my heart—you are worth every bit of the change i’m going through. i’m not just fixing my actions; i’m fixing my heart."},
+            {"chapter": 43, "title": "the promise to stay", "content": "we promised we wouldn't leave. even though you're gone, i'm still here. i haven't looked for an exit, and i haven't looked for a replacement. staying doesn't always mean being in the same chat; it means staying loyal to the memory and the hope even when the other person is nowhere to be seen. i’m keeping my half of the promise, even if i’m the only one left in the room."},
+            {"chapter": 44, "title": "the serious 100%", "content": "this isn't a game to me; i’m 100% genuinely serious. no one else compares to you. i’m not just saying it to be romantic—i’ve looked at the world and realized you’re the only one i want to share my plans with at the end of this long road. my heart has made its choice, and it’s not interested in a second option. it’s you, always."},
+            {"chapter": 45, "title": "the plans we made", "content": "i haven't forgotten our dreams. those plans aren't just empty words to me; they are the blueprint of the life i still want to build with you. i’m working toward them alone for now, but i won't let them die as long as i’m breathing. i’m still building that world in my mind, making sure there's a place for you if you ever decide to come home."},
+            {"chapter": 46, "title": "healing in the distance", "content": "maybe we needed to heal the parts of us that were broken before we met. i'm trying to see the reason in the pain. i'm becoming better for myself so i can be better for you. if this space is what we need to grow into the people who can actually last forever, then i’ll accept the silence. the universe knows what it’s doing, even when i don't."},
+            {"chapter": 47, "title": "quiet hope", "content": "i’m done with the loud begging; now it’s just steady, quiet hope. i’m letting go of control and trusting that if we are meant to be, our paths will align. i’m not forcing anything; i’m just existing in the space where i’m ready for whenever the universe decides the timing is right. i’ve learned that the best things in life can’t be rushed—they have to be grown."},
+            {"chapter": 48, "title": "the shape of love", "content": "the happy version of us from june 15 would be mad at the silence now. but they’d also see that the love didn't disappear; it just changed shape. it became something enduring that can survive a breakup. we are different now, but the heart of what we had is still there, beating underneath the layers of growth and time. we are a story that hasn't found its final period yet."},
+            {"chapter": 49, "title": "'til the day that i die", "content": "i will wait for you 'til the day that i die. i’m not in a rush for anyone else. i’m content with the memory of you and will keep that spot in my heart open forever. my wait isn't a burden; it’s my final signature effort for the person who changed my life. i’ll be the guy who stayed, the one who never gave up on the girl from the blue notification."},
+            {"chapter": 50, "title": "until we meet again, my iris", "content": "the writing ends here, but the living continues in the silence. i’ll keep praying for your health and happiness, hoping that 'yet' finally becomes 'now.' i love you, be. more than words on a screen can say. until we meet again, my iris. i'm still here, just like i promised."}
+        ];
+
+        const bookElement = document.getElementById('book');
+        const bgMusic = document.getElementById('bgMusic');
+        const flipSound = document.getElementById('flipSound');
+        const coverBtn = document.getElementById('cover-btn');
+
+        let globalPageNum = 1;
+        const storyPages = [];
+        const chapterIndex = [];
+
+        // Dynamic Formatting Engine
+        const tempDiv = document.createElement('div');
+        tempDiv.className = 'measure-div';
+        document.body.appendChild(tempDiv);
+
+        storyData.forEach((item) => {
+            chapterIndex.push({ num: item.chapter, title: item.title, page: globalPageNum + 1 });
+            let words = item.content.split(' ');
+            let currentWords = [];
+            let subPage = 1;
+
+            for (let i = 0; i < words.length; i++) {
+                currentWords.push(words[i]);
+                tempDiv.innerText = currentWords.join(' ');
+
+                // Check for height overflow (matching screenshot spacing)
+                if (tempDiv.offsetHeight > 460 || i === words.length - 1) {
+                    if (tempDiv.offsetHeight > 460) { currentWords.pop(); i--; }
+                    
+                    const page = document.createElement('div');
+                    page.className = 'page';
+                    const header = subPage > 1 ? `ch. ${item.chapter} (cont.)` : `ch. ${item.chapter}: ${item.title}`;
+                    
+                    page.innerHTML = `
+                        <div class="page-content">
+                            <div class="chapter-header">${header}</div>
+                            <div class="text-block"><p>${currentWords.join(' ')}</p></div>
+                            <div class="page-footer">page ${++globalPageNum}</div>
+                        </div>`;
+                    storyPages.push(page);
+                    currentWords = []; subPage++;
+                }
+            }
+        });
+        document.body.removeChild(tempDiv);
+
+        // Render Table of Contents Page
+        const tocPage = document.createElement('div');
+        tocPage.className = 'page';
+        let tocHTML = `<div class="page-content"><h2 class="toc-title">Chapters</h2><ul class="chapter-list">`;
+        chapterIndex.forEach(c => { 
+            tocHTML += `<li><strong>Ch. ${c.num}: ${c.title}</strong><span class="dots"></span><span>page ${c.page}</span></li>`; 
+        });
+        tocHTML += `</ul><div class="page-footer">page 1</div></div>`;
+        tocPage.innerHTML = tocHTML;
+        
+        bookElement.appendChild(tocPage);
+        storyPages.forEach(p => bookElement.appendChild(p));
+
+        // Initialize PageFlip Library
+        const pageFlip = new St.PageFlip(bookElement, {
+            width: 450, 
+            height: 700,
+            size: "stretch",
+            showCover: true,
+            usePortrait: true, // Crucial for single-page centered look
+            flippingTime: 1000,
+            useMouseEvents: true,
+            swipeDistance: 30
+        });
+
+        pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+
+        // Interaction Handler
+        coverBtn.onclick = () => {
+            bgMusic.play().catch(() => {});
+            pageFlip.flipNext(); 
+        };
+
+        pageFlip.on('flip', () => {
+            flipSound.currentTime = 0;
+            flipSound.play().catch(() => {});
+        });
+
+        // Security Features
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) e.preventDefault();
+        });
+    </script>
+</body>
+</html>
